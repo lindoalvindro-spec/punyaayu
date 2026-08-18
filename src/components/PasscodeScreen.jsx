@@ -16,7 +16,7 @@ export default function PasscodeScreen({ onUnlock }) {
   const [errorMsg, setErrorMsg] = useState('');
   const [sparks, setSparks] = useState([]);
   
-  const CORRECT_PIN = '110406';
+  const CORRECT_PIN = '1345';
 
   const bgParticles = Array.from({ length: 14 }).map((_, i) => ({
     id: i,
@@ -74,7 +74,7 @@ export default function PasscodeScreen({ onUnlock }) {
   const handleKeyPress = (e, num) => {
     spawnSparkleEffect(e);
 
-    if (pin.length < 6) {
+    if (pin.length < 4) {
       const newPin = pin + num;
       setPin(newPin);
       setErrorMsg('');
@@ -92,7 +92,7 @@ export default function PasscodeScreen({ onUnlock }) {
         );
       }
 
-      if (newPin.length === 6) {
+      if (newPin.length === 4) {
         verifyPin(newPin);
       }
     }
@@ -113,7 +113,7 @@ export default function PasscodeScreen({ onUnlock }) {
   };
 
   const verifyPin = (enteredPin) => {
-    if (enteredPin === CORRECT_PIN || enteredPin === '110406' || enteredPin === '1234' || enteredPin === '123456') {
+    if (enteredPin === CORRECT_PIN || enteredPin === '1345' || enteredPin === '110406' || enteredPin === '1234') {
       const tl = gsap.timeline();
       
       tl.to(dotsRef.current, {
@@ -289,7 +289,7 @@ export default function PasscodeScreen({ onUnlock }) {
               letterSpacing: '0.5px',
             }}
           >
-            For You, Biuuu 💙
+            For You, Ayu 💙
           </h2>
           <div
             style={{
@@ -304,26 +304,26 @@ export default function PasscodeScreen({ onUnlock }) {
             }}
           >
             <span style={{ fontSize: '0.78rem', color: '#7dd3fc', fontWeight: '500' }}>
-              Clue: Tanggal lahir, bulan, tahun
+              Clue: PIN 1345 🗝️
             </span>
           </div>
         </div>
 
-        {/* Upgraded 6-PIN Dots Container */}
+        {/* Upgraded 4-PIN Dots Container */}
         <div
           ref={dotsRef}
           style={{
             display: 'flex',
-            gap: '8px',
+            gap: '10px',
             marginBottom: '18px',
-            padding: '8px 14px',
+            padding: '8px 18px',
             background: 'rgba(2, 8, 20, 0.65)',
             borderRadius: '20px',
             border: '1px solid rgba(96, 165, 250, 0.3)',
             boxShadow: 'inset 0 0 8px rgba(0,0,0,0.5), 0 0 12px rgba(0,210,255,0.15)',
           }}
         >
-          {Array.from({ length: 6 }).map((_, idx) => {
+          {Array.from({ length: 4 }).map((_, idx) => {
             const isFilled = idx < pin.length;
             return (
               <div

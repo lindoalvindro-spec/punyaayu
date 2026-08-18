@@ -164,7 +164,7 @@ export default function GinghamBirthdayCard() {
           Interactive Love Card 💌
         </h3>
         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-          Tap the card to open Biuuu's special secret message ✨
+          Tap the card to open Ayu's special secret message ✨
         </p>
       </div>
 
@@ -205,7 +205,7 @@ export default function GinghamBirthdayCard() {
               borderRadius: '16px',
               background: 'linear-gradient(135deg, #f0f9ff 0%, #ffffff 50%, #e0f2fe 100%)',
               color: '#0369a1',
-              padding: '20px 18px',
+              padding: '18px 16px',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -221,19 +221,19 @@ export default function GinghamBirthdayCard() {
 
             {/* Inner Content */}
             <div ref={innerContentRef} style={{ opacity: 0, position: 'relative', zIndex: 2 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <Sparkles size={18} color="#0284c7" />
-                <span style={{ fontSize: '0.82rem', fontWeight: '700', letterSpacing: '1px', color: '#0284c7' }}>
-                  A SPECIAL MESSAGE FOR BIUUU
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                <Sparkles size={16} color="#0284c7" />
+                <span style={{ fontSize: '0.78rem', fontWeight: '700', letterSpacing: '1px', color: '#0284c7' }}>
+                  A SPECIAL MESSAGE FOR AYU
                 </span>
               </div>
 
-              <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: '#0369a1', marginBottom: '8px' }}>
-                I'm So Glad I Met You 💙✨
+              <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: '#0369a1', marginBottom: '6px' }}>
+                I Miss Us & Want To Make Things Right 💙✨
               </h4>
 
-              <p style={{ fontSize: '0.85rem', lineHeight: '1.55', color: '#0c4a6e', fontWeight: '500' }}>
-                Dari pertama kali kenal dan ketemu kamu, rasanya ada kenyamanan yang tulus banget. Makasih udah selalu ada dan bikin hari-hariku jadi lebih berwarna. I truly cherish you! 🤍
+              <p style={{ fontSize: '0.82rem', lineHeight: '1.5', color: '#0c4a6e', fontWeight: '500' }}>
+                Ayu, setiap kenangan manis bareng kamu selalu ada di kepalaku. Aku sadar betapa berharganya kamu buat aku. Maafin semua kesalahanku yang dulu yaa, aku tulus pengen kita bisa balik lagi dan bahagia bareng kayak dulu. 🤍
               </p>
             </div>
 
@@ -290,7 +290,7 @@ export default function GinghamBirthdayCard() {
                 width: '50%',
                 height: '100%',
                 background: 'linear-gradient(150deg, #0284c7 0%, #0369a1 60%, #0c4a6e 100%)',
-                padding: '16px 10px 14px',
+                padding: '14px 8px 12px',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -304,10 +304,10 @@ export default function GinghamBirthdayCard() {
               <p
                 style={{
                   fontFamily: "'Playfair Display', serif",
-                  fontSize: '0.85rem',
+                  fontSize: '0.82rem',
                   fontWeight: '700',
                   color: '#ffffff',
-                  lineHeight: '1.3',
+                  lineHeight: '1.25',
                   letterSpacing: '0.3px',
                   textShadow: '0 2px 4px rgba(0,0,0,0.4)',
                   padding: '0 4px',
@@ -316,13 +316,13 @@ export default function GinghamBirthdayCard() {
                 This special gift belongs to you!
               </p>
 
-              {/* Center Heart Emblem with Glowing Ring (No Photo) */}
+              {/* Center Heart/Photo Emblem with Glowing Ring */}
               <div
                 ref={photoRef}
                 style={{
                   position: 'relative',
-                  width: '90px',
-                  height: '90px',
+                  width: '92px',
+                  height: '92px',
                   borderRadius: '50%',
                   padding: '3px',
                   background: 'linear-gradient(135deg, #38bdf8 0%, #00d2ff 50%, #ffffff 100%)',
@@ -331,32 +331,30 @@ export default function GinghamBirthdayCard() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  overflow: 'hidden',
                 }}
               >
-                <div
+                <img
+                  src="/ayu1.jpeg"
+                  alt="Ayu"
                   style={{
                     width: '100%',
                     height: '100%',
                     borderRadius: '50%',
-                    background: 'radial-gradient(circle, #0369a1 0%, #0c4a6e 100%)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    objectFit: 'cover',
                   }}
-                >
-                  <Heart size={36} fill="#38bdf8" color="#ffffff" style={{ filter: 'drop-shadow(0 0 10px #00d2ff)' }} />
-                  <span style={{ fontSize: '0.62rem', color: '#e0f2fe', fontWeight: '700', marginTop: '2px', letterSpacing: '0.5px' }}>
-                    FOR BIUUU
-                  </span>
-                </div>
+                  onError={(e) => {
+                    // Fallback to heart if image fails
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
                 
                 {/* Mini Star Badge Overlay */}
                 <div
                   style={{
                     position: 'absolute',
-                    bottom: '-2px',
-                    right: '-2px',
+                    bottom: '2px',
+                    right: '2px',
                     width: '24px',
                     height: '24px',
                     borderRadius: '50%',
@@ -365,6 +363,7 @@ export default function GinghamBirthdayCard() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     boxShadow: '0 3px 6px rgba(0,0,0,0.3)',
+                    zIndex: 4,
                   }}
                 >
                   <Sparkles size={13} color="#0284c7" />
@@ -374,9 +373,9 @@ export default function GinghamBirthdayCard() {
               {/* Bottom Hint */}
               <div
                 style={{
-                  fontSize: '0.65rem',
-                  color: 'rgba(255, 255, 255, 0.85)',
-                  fontStyle: 'italic',
+                  fontSize: '0.68rem',
+                  color: '#e0f2fe',
+                  fontWeight: '600',
                   letterSpacing: '0.5px',
                 }}
               >
@@ -456,7 +455,7 @@ export default function GinghamBirthdayCard() {
                     }}
                   >
                     Specially For<br />
-                    Biuuu<br />
+                    Ayu<br />
                     With Love
                   </p>
                   <div style={{ marginTop: '3px' }}>

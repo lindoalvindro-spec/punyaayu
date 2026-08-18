@@ -4,11 +4,11 @@ import { useGSAP } from '@gsap/react';
 import confetti from 'canvas-confetti';
 import { 
   Heart, Music, Sparkles, X, Play, Pause, SkipForward, SkipBack, 
-  Volume2, VolumeX, ChevronDown
+  Volume2, VolumeX, ChevronDown, Camera, Image as ImageIcon
 } from 'lucide-react';
 import GinghamBirthdayCard from './GinghamBirthdayCard';
 
-/* ====== LETTER TYPEWRITER SUB-COMPONENT (UNTOUCHED & PRESERVED) ====== */
+/* ====== LETTER TYPEWRITER SUB-COMPONENT ====== */
 function LetterTypewriter() {
   const letterRef = useRef(null);
   const [started, setStarted] = useState(false);
@@ -17,19 +17,16 @@ function LetterTypewriter() {
   const [displayedLines, setDisplayedLines] = useState([]);
 
   const letterLines = [
-    { text: "Haii babe, for you Biuuu 🤍", style: "greeting" },
+    { text: "Haii Ayuu 🤍", style: "greeting" },
     { text: "", style: "spacer" },
-    { text: "Jujur aku selama ini nyaman banget sama kamu... I have a crush on you.", style: "body" },
+    { text: "Aku mau kamu balik lagi kek dulu...", style: "body" },
+    { text: "Maafin aku yang telah menyakiti mu.", style: "body" },
     { text: "", style: "spacer" },
-    { text: "Aku nggak berharap banyak buat kamu bisa suka balik sama aku, karena kamu pun punya hak pribadi.", style: "body" },
+    { text: "Maaf ya kalo semisal aku banyak salah kemaren itu, karena aku gatau bakalan kek gitu...", style: "body" },
     { text: "", style: "spacer" },
-    { text: "Dari awal aku kenal kamu, aku udah mulai ngerasa nyaman entah dari mana sih datengnya. Dari first kita ketemu, aku punya feeling lebih ke kamu.", style: "body" },
+    { text: "Plis balik lagi ke aku...", style: "body" },
     { text: "", style: "spacer" },
-    { text: "Suka banget kalau kamu bisa ngasih perhatian-perhatian kecil ke aku... Mungkin dari aku segitu aja, sebenarnya masih banyak banget hehe tapi ringkasnya segitu.", style: "body" },
-    { text: "", style: "spacer" },
-    { text: "Sorry ya kalau jadinya kamu ngerasa risih atau nggak nyaman dan pengen ngejauh dari aku.", style: "body" },
-    { text: "", style: "spacer" },
-    { text: "Nggak lebih nggak kurang, aku ngomong gini biar aku bisa lega dan tau sebenernya perasaan kamu kayak gimana ke aku. 🤍", style: "ps" },
+    { text: "I love always ayuu 🫶🏻🫶🏻🤍🤍💗💗🙆🏻‍♂️🙆🏻‍♂️", style: "ps" },
   ];
 
   // Trigger typewriter when scrolled into view
@@ -95,13 +92,13 @@ function LetterTypewriter() {
   const getLineStyle = (style) => {
     switch (style) {
       case 'greeting':
-        return { fontWeight: '600', marginBottom: '4px', fontSize: '1.08rem', color: '#38bdf8', fontFamily: 'var(--font-display)' };
+        return { fontWeight: '600', marginBottom: '6px', fontSize: '1.15rem', color: '#38bdf8', fontFamily: 'var(--font-display)' };
       case 'ps':
-        return { marginBottom: '0', fontStyle: 'italic', color: '#38bdf8', fontWeight: '500' };
+        return { marginTop: '8px', marginBottom: '0', fontStyle: 'italic', color: '#38bdf8', fontWeight: '600', fontSize: '0.98rem' };
       case 'spacer':
         return { height: '10px' };
       default:
-        return { marginBottom: '4px' };
+        return { marginBottom: '6px', fontSize: '0.94rem' };
     }
   };
 
@@ -146,13 +143,13 @@ function LetterTypewriter() {
           }}
         >
           <span>💙</span>
-          <span>Specially for Biuuu</span>
+          <span>Specially for Ayu</span>
           <span>💙</span>
         </div>
       </div>
 
       {/* Typewriter Letter Content */}
-      <div style={{ fontSize: '0.92rem', lineHeight: '1.65', color: '#e0f2fe', position: 'relative', zIndex: 2, minHeight: '200px' }}>
+      <div style={{ fontSize: '0.92rem', lineHeight: '1.7', color: '#e0f2fe', position: 'relative', zIndex: 2, minHeight: '180px' }}>
         {displayedLines.map((line, i) => (
           <div key={i} style={getLineStyle(line.style)}>
             {line.text}
@@ -185,8 +182,8 @@ function LetterTypewriter() {
               animation: 'fadeInUp 0.8s forwards 0.3s',
             }}
           >
-            <span style={{ color: '#60a5fa', fontSize: '0.85rem' }}>With all my sincerity,</span><br />
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: '#38bdf8', textShadow: '0 0 10px rgba(56,189,248,0.5)' }}>From Me 🤍</span>
+            <span style={{ color: '#60a5fa', fontSize: '0.85rem' }}>With all my love and sincerity,</span><br />
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: '#38bdf8', textShadow: '0 0 10px rgba(56,189,248,0.5)' }}>Always You 🤍</span>
           </div>
         )}
       </div>
@@ -194,7 +191,168 @@ function LetterTypewriter() {
   );
 }
 
-/* ====== INTERACTIVE PROPOSAL / CONFESSION DECISION SECTION ====== */
+/* ====== MEMORY & PHOTO GALLERY SECTION (AYU 1 & AYU 2 ONLY) ====== */
+function SweetMomentsGallery() {
+  const [activePhoto, setActivePhoto] = useState(0);
+
+  const photos = [
+    {
+      id: 1,
+      src: '/ayu1.jpeg',
+      tag: 'Ayu Photo 1 🤍',
+      title: 'Senyuman yang Selalu Dirindukan',
+      desc: 'Senyum manismu selalu jadi hal yang paling bikin hariku tenang dan hangat.'
+    },
+    {
+      id: 2,
+      src: '/ayu2.jpeg',
+      tag: 'Ayu Photo 2 💙',
+      title: 'Sosok yang Selalu Berharga',
+      desc: 'Rasa nyaman dan ketulusan yang gak pernah bisa aku temuin di tempat lain.'
+    }
+  ];
+
+  return (
+    <div
+      style={{
+        background: 'rgba(10, 30, 63, 0.75)',
+        backdropFilter: 'blur(16px)',
+        borderRadius: '28px',
+        border: '1.5px solid rgba(0, 210, 255, 0.4)',
+        padding: '24px 14px',
+        textAlign: 'center',
+        boxShadow: '0 12px 35px rgba(0,0,0,0.6), 0 0 20px rgba(0, 210, 255, 0.15)',
+        marginBottom: '36px',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+    >
+      <p style={{ fontSize: '0.75rem', letterSpacing: '1.5px', color: '#38bdf8', fontWeight: '600', marginBottom: '4px' }}>
+        — SWEET MEMORIES —
+      </p>
+      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '4px' }}>
+        Moments of Ayu 📸🤍
+      </h3>
+      <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '18px' }}>
+        Setiap detik dan senyumanmu selalu berarti ✨
+      </p>
+
+      {/* Main Active Photo Display */}
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          maxWidth: '320px',
+          height: '290px',
+          margin: '0 auto 16px',
+          borderRadius: '20px',
+          overflow: 'hidden',
+          border: '2px solid rgba(96, 165, 250, 0.5)',
+          boxShadow: '0 12px 30px rgba(0,0,0,0.7), 0 0 25px rgba(0, 210, 255, 0.35)',
+        }}
+      >
+        <img
+          src={photos[activePhoto].src}
+          alt={photos[activePhoto].title}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            transition: 'transform 0.4s ease',
+          }}
+        />
+
+        {/* Gradient Overlay for Text */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to top, rgba(3, 12, 27, 0.92) 0%, rgba(3, 12, 27, 0.2) 60%, transparent 100%)',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'flex-end',
+            padding: '16px 14px',
+            textAlign: 'left',
+          }}
+        >
+          <span
+            style={{
+              fontSize: '0.72rem',
+              color: '#38bdf8',
+              fontWeight: '700',
+              textTransform: 'uppercase',
+              letterSpacing: '1px',
+              marginBottom: '2px',
+            }}
+          >
+            {photos[activePhoto].tag}
+          </span>
+          <h4
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: '1.05rem',
+              color: '#ffffff',
+              marginBottom: '4px',
+            }}
+          >
+            {photos[activePhoto].title}
+          </h4>
+          <p style={{ fontSize: '0.8rem', color: '#e0f2fe', opacity: 0.9, lineHeight: '1.4' }}>
+            {photos[activePhoto].desc}
+          </p>
+        </div>
+      </div>
+
+      {/* Thumbnails Row for Ayu 1 and Ayu 2 */}
+      <div style={{ display: 'flex', justifyContent: 'center', gap: '14px' }}>
+        {photos.map((item, idx) => (
+          <div
+            key={item.id}
+            onClick={() => setActivePhoto(idx)}
+            style={{
+              width: '80px',
+              height: '80px',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              cursor: 'pointer',
+              border: activePhoto === idx ? '2.5px solid #00d2ff' : '1.5px solid rgba(96, 165, 250, 0.3)',
+              boxShadow: activePhoto === idx ? '0 0 16px rgba(0, 210, 255, 0.6)' : 'none',
+              transform: activePhoto === idx ? 'scale(1.05)' : 'scale(1)',
+              transition: 'all 0.25s ease',
+              position: 'relative',
+            }}
+          >
+            <img
+              src={item.src}
+              alt=""
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                bottom: 0,
+                insetInline: 0,
+                background: 'rgba(3, 12, 27, 0.75)',
+                fontSize: '0.65rem',
+                color: '#e0f2fe',
+                fontWeight: '600',
+                padding: '2px 0',
+              }}
+            >
+              Foto {idx + 1}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ====== INTERACTIVE BALIKAN DECISION SECTION ====== */
 function InteractiveConfessionSection() {
   const sectionRef = useRef(null);
   const noBtnRef = useRef(null);
@@ -203,13 +361,14 @@ function InteractiveConfessionSection() {
   const [noCount, setNoCount] = useState(0);
 
   const noPhrases = [
-    "No 🙈",
-    "Eits, can't click this 😜",
-    "Are you sure? 🥺",
-    "Try the blue button 💙",
-    "Button is unavailable 🤭",
-    "Think again 💙",
-    "Can't say no 😜"
+    "Nggak mau 🙈",
+    "Eits, gak bisa di-klik 😜",
+    "Yakin nih nolak? 🥺",
+    "Coba tombol biru 💙",
+    "Tombol ini rusak 🤭",
+    "Plis balikan dong Ayuu 🥺",
+    "Hati kamu bilang iya kan? 🤍",
+    "Gak ada pilihan no 😜"
   ];
 
   const handleAccept = () => {
@@ -220,7 +379,7 @@ function InteractiveConfessionSection() {
       particleCount: 120,
       spread: 80,
       origin: { y: 0.6 },
-      colors: ['#00d2ff', '#38bdf8', '#0066ff', '#ffffff', '#60a5fa', '#93c5fd'],
+      colors: ['#00d2ff', '#38bdf8', '#0066ff', '#ffffff', '#60a5fa', '#ff69b4'],
     });
 
     setTimeout(() => {
@@ -307,11 +466,11 @@ function InteractiveConfessionSection() {
           marginBottom: '8px',
         }}
       >
-        Will you be my girlfriend, Biuuu? 💙
+        Ayu, maukah kamu balik lagi ke aku? 💙
       </h3>
 
       <p style={{ fontSize: '0.85rem', color: '#e0f2fe', opacity: 0.9, marginBottom: '24px' }}>
-        Purely from my heart, no pressure at all... ✨
+        Semua ini tulus dari lubuk hatiku yang paling dalam... ✨
       </p>
 
       {!accepted ? (
@@ -332,9 +491,9 @@ function InteractiveConfessionSection() {
               background: 'linear-gradient(135deg, #00d2ff 0%, #38bdf8 50%, #0066ff 100%)',
               color: '#ffffff',
               border: '1.5px solid rgba(255, 255, 255, 0.8)',
-              padding: '13px 32px',
+              padding: '13px 28px',
               borderRadius: '30px',
-              fontSize: '1rem',
+              fontSize: '0.98rem',
               fontWeight: '700',
               cursor: 'pointer',
               display: 'inline-flex',
@@ -349,7 +508,7 @@ function InteractiveConfessionSection() {
             onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
           >
             <Sparkles size={18} />
-            <span>YES, I WILL! 💙</span>
+            <span>IYA, MAU BALIKAN! 💙</span>
           </button>
 
           {/* Playful Dodging NO Button */}
@@ -398,7 +557,7 @@ function InteractiveConfessionSection() {
               marginBottom: '8px',
             }}
           >
-            Yaaay! You just made my day! 🥹💙
+            Yaaay! Makasih banyak, Ayuu! 🥹💙
           </h4>
           <p
             style={{
@@ -408,7 +567,7 @@ function InteractiveConfessionSection() {
               fontWeight: '500',
             }}
           >
-            Thank you so much, Biuuu! Ini bener-bener bikin aku happy banget. I promise to always treat you with care, honesty, and respect. Let's make lots of sweet memories together! 🤍
+            Makasih udah mau ngasih kesempatan lagi. Aku janji bakal jaga kamu lebih baik, dengerin kamu, dan gak akan ngulangin kesalahan yang sama. I love you always, Ayuu! 🤍✨
           </p>
         </div>
       )}
@@ -416,47 +575,47 @@ function InteractiveConfessionSection() {
   );
 }
 
-/* ====== REASONS WHY I FELL FOR YOU ====== */
+/* ====== REASONS WHY I WANT YOU BACK ====== */
 function ReasonsWhySection({ onSelectReason }) {
   const reasons = [
     {
       id: 1,
-      icon: "💬",
-      tag: "The Sweetness",
-      title: "Your Little Attentions",
-      desc: "Suka banget cara kamu ngasih perhatian-perhatian kecil secara tulus. Those small sweet things always brighten up my day.",
+      icon: "🤍",
+      tag: "Kenyamanan Tulus",
+      title: "Kenyamanan yang Tak Tergantikan",
+      desc: "Gak ada orang lain yang bisa bikin aku ngerasa senyaman dan sebahagia saat bareng kamu, Ayu. It feels so safe and natural.",
       gradient: "linear-gradient(135deg, rgba(0, 210, 255, 0.25) 0%, rgba(10, 30, 63, 0.8) 100%)"
     },
     {
       id: 2,
-      icon: "🤍",
-      tag: "The Pure Comfort",
-      title: "The Natural Comfort",
-      desc: "From our very first conversation, ada rasa nyaman yang begitu natural. It just feels easy and safe to talk to you.",
+      icon: "✨",
+      tag: "Memori Berharga",
+      title: "Semua Kenangan Indah Kita",
+      desc: "Setiap momen manis, obrolan seru, dan tawa yang pernah kita lewatin bareng selalu jadi hal yang paling berharga di hidupku.",
       gradient: "linear-gradient(135deg, rgba(56, 189, 248, 0.25) 0%, rgba(10, 30, 63, 0.8) 100%)"
     },
     {
       id: 3,
-      icon: "✨",
-      tag: "The Spark",
-      title: "That Special Feeling",
-      desc: "Sejak awal ketemu, I felt something distinct and special about you. Ada daya tarik tersendiri yang susah dijelasin.",
+      icon: "🌸",
+      tag: "Senyuman Manis",
+      title: "Tulusnya Perhatian & Senyumanmu",
+      desc: "Senyum manismu dan caramu peduli selalu berhasil bikin hariku yang capek jadi jauh lebih cerah dan tenang.",
       gradient: "linear-gradient(135deg, rgba(96, 165, 250, 0.25) 0%, rgba(10, 30, 63, 0.8) 100%)"
     },
     {
       id: 4,
-      icon: "🌸",
-      tag: "The Authenticity",
-      title: "Being Truly Yourself",
-      desc: "The way you express yourself, your genuine laugh, and your kindness—it's so refreshing and attractive.",
+      icon: "💫",
+      tag: "Rasa yang Utuh",
+      title: "Rasa Sayang yang Gak Pernah Pudar",
+      desc: "Meskipun kemarin ada salah dan salah paham, perasaanku ke kamu selalu utuh, tulus, dan gak pernah berkurang sedikitpun.",
       gradient: "linear-gradient(135deg, rgba(0, 210, 255, 0.25) 0%, rgba(10, 30, 63, 0.8) 100%)"
     },
     {
       id: 5,
-      icon: "💫",
-      tag: "Every Little Moment",
-      title: "Every Conversation With You",
-      desc: "Mau obrolan random atau deep talk singkat, every little interaction with you is always something I look forward to.",
+      icon: "🤝",
+      tag: "Janji Dari Hati",
+      title: "Ingin Selalu Ada & Menjagamu",
+      desc: "Aku pengen terus belajar jadi seseorang yang lebih baik lagi buat kamu, nemenin hari-harimu, dan bikin kamu bahagia lagi.",
       gradient: "linear-gradient(135deg, rgba(56, 189, 248, 0.25) 0%, rgba(10, 30, 63, 0.8) 100%)"
     },
   ];
@@ -464,13 +623,13 @@ function ReasonsWhySection({ onSelectReason }) {
   return (
     <div style={{ textAlign: 'center', marginBottom: '36px' }}>
       <p style={{ fontSize: '0.75rem', letterSpacing: '1.5px', color: '#38bdf8', fontWeight: '600', marginBottom: '4px' }}>
-        — THINGS I ADORE ABOUT YOU —
+        — WHY I CHOOSE YOU —
       </p>
       <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '4px' }}>
-        Why You're Special To Me
+        Kenapa Aku Mau Balikan Sama Kamu 💙
       </h3>
       <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '20px' }}>
-        A few little things about you that always caught my heart 💙
+        A few sincere reasons why you will always be the one for me ✨
       </p>
 
       {/* Interactive Reason Cards */}
@@ -634,7 +793,7 @@ function FarewellSection({ onOpenCelebration }) {
         className="farewell-title"
         style={{
           fontFamily: "'Playfair Display', 'Cinzel', serif",
-          fontSize: '2rem',
+          fontSize: '1.95rem',
           lineHeight: '1.25',
           color: '#fff',
           textShadow: '0 0 15px rgba(0, 210, 255, 0.5), 0 0 30px rgba(0, 210, 255, 0.3)',
@@ -653,7 +812,7 @@ function FarewellSection({ onOpenCelebration }) {
           bringing such sweet warmth
         </span>
         <br />
-        into my life
+        into my life, Ayu
       </h2>
 
       {/* Message Paragraph */}
@@ -668,7 +827,7 @@ function FarewellSection({ onOpenCelebration }) {
           fontWeight: '400',
         }}
       >
-        Whatever happens, aku selalu bersyukur bisa kenal dan deket sama kamu. May your days always be filled with good energy, peace of mind, and genuine happiness, Biuuu 🤍.
+        Apapun yang terjadi, aku selalu bersyukur pernah punya kamu di hidupku. Semoga harimu selalu dipenuhi dengan kebahagiaan, kedamaian, dan senyuman tulus, Ayuu 🤍.
       </p>
 
       {/* Center Flower Bucket PNG Ornament */}
@@ -734,7 +893,7 @@ function FarewellSection({ onOpenCelebration }) {
           e.currentTarget.style.boxShadow = '0 0 25px var(--neon-pink), 0 0 50px rgba(0, 210, 255, 0.3)';
         }}
       >
-        <Sparkles size={18} /> A Sweet Hug For Biuuu 💕
+        <Sparkles size={18} /> A Sweet Hug For Ayu 💕
       </button>
     </div>
   );
@@ -751,7 +910,7 @@ export default function MainBirthdayPage() {
   const dateRef = useRef(null);
   
   // Typewriter effect state
-  const fullRomanticText = "Scroll down slowly ya, ada sesuatu yang pengen aku share ke kamu 🥹🤍";
+  const fullRomanticText = "Scroll down slowly ya, ada sesuatu yang pengen aku share ke kamu dari hati yang terdalam 🥹🤍";
   const [typedText, setTypedText] = useState('');
   const [isTypingDone, setIsTypingDone] = useState(false);
 
@@ -770,9 +929,9 @@ export default function MainBirthdayPage() {
         setIsTypingDone(true);
         clearInterval(timer);
       }
-    }, 60);
+    }, 55);
 
-    // Auto-play music automatically when unlocked after opening gift box
+    // Auto-play music automatically when unlocked
     const autoPlayTimer = setTimeout(() => {
       if (audioRef.current) {
         audioRef.current.play()
@@ -787,7 +946,7 @@ export default function MainBirthdayPage() {
     };
   }, []);
 
-  // 1. Audio Player State (Last Night on Earth)
+  // 1. Audio Player State (Romantic Playlist)
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTrack, setCurrentTrack] = useState(0);
   const [audioProgress, setAudioProgress] = useState(0);
@@ -797,10 +956,31 @@ export default function MainBirthdayPage() {
   const playlist = [
     { 
       id: 1, 
+      title: 'Untukku', 
+      artist: 'Chrisye', 
+      duration: '4:20', 
+      src: '/Untukku_spotdown.org.mp3' 
+    },
+    { 
+      id: 2, 
+      title: 'Give Me Your Forever', 
+      artist: 'Zack Tabudlo', 
+      duration: '4:04', 
+      src: '/Give Me Your Forever_spotdown.org.mp3' 
+    },
+    { 
+      id: 3, 
       title: 'Last Night on Earth', 
       artist: 'Green Day', 
       duration: '3:57', 
       src: '/Last Night on Earth_spotdown.org.mp3' 
+    },
+    { 
+      id: 4, 
+      title: 'Suara Hati Seorang Kekasih', 
+      artist: 'Romantic Nostalgia', 
+      duration: '3:45', 
+      src: '/Suara Hati Seorang Kekasih_spotdown.org.mp3' 
     },
   ];
 
@@ -811,31 +991,31 @@ export default function MainBirthdayPage() {
       name: "Mawar",
       icon: "🌹",
       color: "#38bdf8",
-      text: "If I had to describe how comfortable I feel around you, it's definitely this—you have such a special and warm spot in my heart."
+      text: "Ayu, sama seperti mawar yang indah, kehadiranmu selalu punya tempat paling istimewa dan hangat di hatiku."
     },
     tulip: {
       name: "Tulip",
       icon: "🌷",
       color: "#60a5fa",
-      text: "Like a tulip that's simple yet elegant, aku suka banget your little gestures and small attentions. It means so much to me."
+      text: "Simpel tapi begitu memikat. Aku selalu rindu perhatian-perhatian kecil dan ketulusanmu yang luar biasa."
     },
     sakura: {
       name: "Sakura",
       icon: "🌸",
       color: "#93c5fd",
-      text: "Ever since our first meetup, senyum dan caramu ngobrol always effortlessly make my day feel calmer and happier."
+      text: "Sejak pertama kenal, senyum dan caramu ngobrol always effortlessly make my day feel calmer and happier."
     },
     sunflower: {
       name: "Sunflower",
       icon: "🌻",
       color: "#38bdf8",
-      text: "You naturally bring this bright, positive energy wherever you go. Selalu ada alasan buat senyum tiap ngobrol bareng kamu."
+      text: "Kamu membawa energi positif yang cerah di hidupku. Selalu ada alasan buat tersenyum tiap ngobrol bareng kamu."
     },
     daisy: {
       name: "Daisy",
       icon: "🌼",
       color: "#00d2ff",
-      text: "Everything feels effortless and genuine when I'm with you. Thank you for always being your authentic self."
+      text: "Everything feels effortless and genuine when I'm with you. Terima kasih udah selalu jadi sosok yang tulus, Ayu."
     }
   };
 
@@ -846,10 +1026,10 @@ export default function MainBirthdayPage() {
   const jarRef = useRef(null);
   const [selectedNote, setSelectedNote] = useState(null);
   const jarNotes = [
-    "Honestly, from the moment I got to know you, it always felt so comfortable. Makasih udah selalu jadi orang yang seru dan bikin nyaman. 💙",
-    "I'm genuinely glad our paths crossed. Your presence alone turns a tiring day into something so much better. 🤍",
-    "Apapun yang kamu rasain, I just wanted to be honest with my feelings. You're genuinely a special person to me. ✨",
-    "Denger suara kamu atau sekadar bertukar kabar ringan can easily turn my mood around. Thank you for that, Biuuu. 💙"
+    "Ayu, makasih ya udah pernah hadir dan ngasih warna paling indah di hidupku. Aku bener-bener rindu kamu. 💙",
+    "Aku minta maaf setulus-tulusnya atas kekhilafan kemarin. I promise to cherish and protect your heart better. 🤍",
+    "Senyum kamu itu hal terindah yang selalu pengen aku liat setiap hari. Don't lose that beautiful smile, Ayuu. ✨",
+    "Setiap detik bersamamu selalu berarti. Semoga kita bisa ngerajut cerita indah lagi bareng-bareng yaa. 💙"
   ];
 
   // 5. Celebration Modal State
@@ -1167,7 +1347,7 @@ export default function MainBirthdayPage() {
           <span>🤍</span>
         </div>
 
-        {/* Title: A Special Note For Biuuu */}
+        {/* Title: A Special Note For Ayu */}
         <div
           style={{
             fontFamily: 'var(--font-display)',
@@ -1215,7 +1395,7 @@ export default function MainBirthdayPage() {
               textShadow: '0 0 25px rgba(0, 210, 255, 0.8), 0 0 45px rgba(56, 189, 248, 0.5)',
             }}
           >
-            Biuuu
+            Ayu
           </div>
         </div>
 
@@ -1278,7 +1458,7 @@ export default function MainBirthdayPage() {
             marginBottom: '28px',
           }}
         >
-          A LITTLE CONFESSION FROM MY HEART 💙
+          A SINCERE MESSAGE FROM MY HEART 💙
         </div>
 
         {/* Scroll Down Bounce Arrow */}
@@ -1290,7 +1470,10 @@ export default function MainBirthdayPage() {
       {/* SECTION 1.5: 3D GSAP INTERACTIVE LOVE CARD */}
       <GinghamBirthdayCard />
 
-      {/* SECTION 2: DIGITAL BOUQUET */}
+      {/* SECTION 2: SWEET MEMORIES & PHOTO GALLERY (AYU 1, COUPLE, AYU 2) */}
+      <SweetMomentsGallery />
+
+      {/* SECTION 3: DIGITAL BOUQUET */}
       <div
         style={{
           background: 'rgba(10, 30, 63, 0.7)',
@@ -1310,7 +1493,7 @@ export default function MainBirthdayPage() {
           A Bouquet For You 🌷
         </h3>
         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '14px' }}>
-          Pick a flower, there's a little thought behind each one 🤍
+          Pilih bunga favoritmu, ada pesan kecil di setiap bunganya 🤍
         </p>
 
         {/* Bouquet PNG Banner */}
@@ -1521,16 +1704,16 @@ export default function MainBirthdayPage() {
         </div>
       </div>
 
-      {/* SECTION 3: A LETTER FOR YOU — TYPEWRITER EFFECT */}
+      {/* SECTION 4: A LETTER FOR YOU — TYPEWRITER EFFECT */}
       <LetterTypewriter />
 
-      {/* SECTION 4: REASONS WHY I LIKE YOU (REPLACING PHOTO GALLERY) */}
+      {/* SECTION 5: REASONS WHY I CHOOSE YOU */}
       <ReasonsWhySection onSelectReason={(reason) => setSelectedReason(reason)} />
 
-      {/* SECTION 5: INTERACTIVE CONFESSION DECISION */}
+      {/* SECTION 6: INTERACTIVE BALIKAN DECISION */}
       <InteractiveConfessionSection />
 
-      {/* SECTION 6: SPECIAL PLAYLIST (LAST NIGHT ON EARTH) */}
+      {/* SECTION 7: SPECIAL PLAYLIST */}
       <div
         style={{
           background: 'rgba(10, 30, 63, 0.75)',
@@ -1544,10 +1727,10 @@ export default function MainBirthdayPage() {
         }}
       >
         <p style={{ fontSize: '0.75rem', letterSpacing: '1.5px', color: '#38bdf8', fontWeight: '600', marginBottom: '4px' }}>
-          — CURRENT TRACK —
+          — ROMANTIC PLAYLIST —
         </p>
         <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', marginBottom: '16px' }}>
-          Special Playlist
+          Special Songs For Us 🎵
         </h3>
 
         {/* Spinning Vinyl Disc */}
@@ -1620,7 +1803,10 @@ export default function MainBirthdayPage() {
 
         {/* Playback Control Buttons */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', marginBottom: '20px' }}>
-          <button onClick={togglePlay} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}>
+          <button 
+            onClick={() => playSpecificTrack((currentTrack - 1 + playlist.length) % playlist.length)} 
+            style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
+          >
             <SkipBack size={24} />
           </button>
 
@@ -1643,59 +1829,70 @@ export default function MainBirthdayPage() {
             {isPlaying ? <Pause size={24} fill="#fff" /> : <Play size={24} fill="#fff" style={{ marginLeft: '2px' }} />}
           </button>
 
-          <button onClick={togglePlay} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}>
+          <button 
+            onClick={() => playSpecificTrack((currentTrack + 1) % playlist.length)} 
+            style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
+          >
             <SkipForward size={24} />
           </button>
         </div>
 
-        {/* Song List Card */}
-        <div
-          onClick={() => playSpecificTrack(0)}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '12px 14px',
-            borderRadius: '16px',
-            background: 'linear-gradient(135deg, rgba(0,210,255,0.3) 0%, rgba(0,102,255,0.15) 100%)',
-            border: '1.5px solid var(--neon-pink)',
-            cursor: 'pointer',
-            boxShadow: '0 0 15px rgba(0,210,255,0.25)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        {/* Song List Cards */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          {playlist.map((song, idx) => (
             <div
+              key={song.id}
+              onClick={() => playSpecificTrack(idx)}
               style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '50%',
-                background: '#00d2ff',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '0.85rem',
-                fontWeight: '700',
-                color: '#fff',
+                justifyContent: 'space-between',
+                padding: '10px 14px',
+                borderRadius: '16px',
+                background: currentTrack === idx 
+                  ? 'linear-gradient(135deg, rgba(0,210,255,0.3) 0%, rgba(0,102,255,0.18) 100%)' 
+                  : 'rgba(255,255,255,0.04)',
+                border: currentTrack === idx ? '1.5px solid #00d2ff' : '1px solid rgba(96, 165, 250, 0.2)',
+                cursor: 'pointer',
+                boxShadow: currentTrack === idx ? '0 0 15px rgba(0,210,255,0.25)' : 'none',
+                transition: 'all 0.2s ease',
               }}
             >
-              {isPlaying ? <Music size={14} /> : 1}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div
+                  style={{
+                    width: '30px',
+                    height: '30px',
+                    borderRadius: '50%',
+                    background: currentTrack === idx ? '#00d2ff' : 'rgba(255,255,255,0.1)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '0.85rem',
+                    fontWeight: '700',
+                    color: '#fff',
+                  }}
+                >
+                  {currentTrack === idx && isPlaying ? <Music size={14} /> : idx + 1}
+                </div>
+                <div style={{ textAlign: 'left' }}>
+                  <p style={{ fontSize: '0.88rem', fontWeight: '600', color: currentTrack === idx ? '#38bdf8' : '#ffffff' }}>
+                    {song.title}
+                  </p>
+                  <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                    {song.artist}
+                  </p>
+                </div>
+              </div>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                {song.duration}
+              </span>
             </div>
-            <div style={{ textAlign: 'left' }}>
-              <p style={{ fontSize: '0.9rem', fontWeight: '600', color: '#ffffff' }}>
-                Last Night on Earth
-              </p>
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                Green Day
-              </p>
-            </div>
-          </div>
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-            3:57
-          </span>
+          ))}
         </div>
       </div>
 
-      {/* SECTION 7: JAR OF NOTES */}
+      {/* SECTION 8: JAR OF NOTES */}
       <div
         style={{
           background: 'rgba(10, 30, 63, 0.65)',
@@ -1724,10 +1921,10 @@ export default function MainBirthdayPage() {
           }}
         />
         <p style={{ fontSize: '0.75rem', letterSpacing: '1.5px', color: '#38bdf8', fontWeight: '600', marginBottom: '4px' }}>
-          — LITTLE THOUGHTS —
+          — SINCERE THOUGHTS —
         </p>
         <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', marginBottom: '4px' }}>
-          Things I'm Grateful For
+          Janji & Doa Tulusku Untukmu
         </h3>
         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
           Shake the jar to read a little note 📜
@@ -1791,7 +1988,7 @@ export default function MainBirthdayPage() {
                 zIndex: 5,
               }}
             >
-              📜 SPECIAL NOTE FOR BIUUU 💙
+              📜 SPECIAL NOTE FOR AYU 💙
             </div>
 
             <p style={{ marginTop: '4px', fontFamily: 'var(--font-body)' }}>
@@ -1801,7 +1998,7 @@ export default function MainBirthdayPage() {
         )}
       </div>
 
-      {/* SECTION 8: ELEGANT FAREWELL */}
+      {/* SECTION 9: ELEGANT FAREWELL */}
       <FarewellSection onOpenCelebration={handleOpenCelebrationModal} />
 
       {/* REASON DETAIL MODAL */}
@@ -1950,10 +2147,10 @@ export default function MainBirthdayPage() {
           >
             <div style={{ fontSize: '3rem', marginBottom: '10px' }}>💙✨🤗</div>
             <h3 className="neon-text" style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', marginBottom: '8px' }}>
-              A Sweet Hug For Biuuu
+              A Sweet Hug For Ayu
             </h3>
             <p style={{ fontSize: '0.88rem', color: '#e0f2fe', lineHeight: '1.55', marginBottom: '20px' }}>
-              Hope whatever you're working on goes smoothly. Stay happy, stay positive, and take good care of yourself! 🤍
+              Semoga apapun yang lagi kamu jalanin lancar dan selalu dimudahkan yaa. Tetap semangat, jaga kesehatan, dan jangan lupa tersenyum! 🤍
             </p>
 
             <button

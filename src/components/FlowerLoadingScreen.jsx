@@ -230,7 +230,7 @@ export default function FlowerLoadingScreen({ onComplete }) {
             letterSpacing: '0.5px',
           }}
         >
-          Just a little moment...
+          Just a little moment for Ayu...
         </p>
         <p
           style={{
@@ -241,7 +241,7 @@ export default function FlowerLoadingScreen({ onComplete }) {
             fontStyle: 'italic',
           }}
         >
-          Unfolding something special for you 🌷
+          Unfolding all my sincere feelings for you 🌷
         </p>
 
         {/* Progress bar container */}
